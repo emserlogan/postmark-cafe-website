@@ -4,7 +4,8 @@
   --bar-height: 70px;
 
   /* fluid sizes, anchored to Figma values at 393px and 1440px viewports */
-  --logo-width: clamp(326px, 254.26px + 18.25vw, 517px);
+  /* logo: 224px at 350px → 326px at 393px → 517px at 1440px, shrinking smoothly between */
+  --logo-width: clamp(224px, min(-606.23px + 237.21vw, 254.26px + 18.25vw), 517px);
   /* heading anchored to 393px (27px, 25% below the Figma 36px) and 624px (48px, holds flat beyond) */
   --heading-size: clamp(27px, -8.73px + 9.09vw, 48px);
 }
@@ -182,4 +183,18 @@ html, body {
 
 .info__link:hover {
   color: #fff;
+}
+
+/* Small screens (Figma 350px frame): iPhone SE and devices with enlarged text.
+   Set in em so it also kicks in when the browser's default text size is larger
+   (23.4375em = 375px at the default 16px). */
+@media (max-width: 23.4375em) {
+  .link {
+    font-size: 20px;
+  }
+
+  :root {
+    --heading-size: 24px;
+    --bar-height: 24px;
+  }
 }
