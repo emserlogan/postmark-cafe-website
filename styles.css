@@ -195,6 +195,6 @@ html, body {
 
   :root {
     --heading-size: 24px;
-    --bar-height: 24px;
+    --bar-height: 56px;
   }
 }
