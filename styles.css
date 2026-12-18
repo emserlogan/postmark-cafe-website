@@ -110,6 +110,10 @@ html, body {
   z-index: 2;
 }
 
+.logo-heading {
+  margin: 0;
+}
+
 .logo {
   position: absolute;
   top: 50%;
